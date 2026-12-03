@@ -13,9 +13,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip FNAF-prototype.zip
+      - name: Unzip FNAF-Prototype.zip
         run: |
-          unzip -o FNAF-prototype.zip -d project_files
+          unzip -o FNAF-Prototype.zip -d project_files
           ls -la project_files
 
       - name: Set up JDK 17
@@ -38,5 +38,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: FNAF-prototype-debug-apk
+          name: FNAF-Prototype-debug-apk
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
