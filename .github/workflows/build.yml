@@ -15,8 +15,7 @@ jobs:
 
       - name: Unzip FNAF-Prototype.zip
         run: |
-          unzip -o FNAF-Prototype.zip -d project_files
-          ls -la project_files
+          unzip -o FNAF-Prototype.zip -d extracted
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -24,19 +23,15 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Grant execute permission for gradlew
-        run: |
-          PROJECT_DIR=$(find project_files -name "gradlew" -printf "%h\n" | head -n 1)
-          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
-          chmod +x "$PROJECT_DIR/gradlew"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK with Gradle
-        run: |
-          cd "$PROJECT_DIR"
-          ./gradlew assembleDebug
+      - name: Build Debug APK
+        working-directory: extracted/FNAF-Prototype
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: FNAF-Prototype-debug-apk
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          name: FNAF-Prototype-APK
+          path: extracted/FNAF-Prototype/app/build/outputs/apk/debug/*.apk
